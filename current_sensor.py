@@ -15,7 +15,7 @@ class CurrentSensor:
 
     def read_voltage(self):
         raw = self.read_raw()
-        voltage = raw * (5.0 / 4095)  # Assuming sensor is powered from 5V
+        voltage = raw * (3.3 / 4095)  # Assuming sensor is powered from 5V
         return round(voltage, 4)
 
     def calibrate_zero(self, samples=100):

@@ -58,3 +58,13 @@ class RelayController:
         if color in self.indicators:
             current = self.indicators[color].value()
             self.indicators[color].value(0 if current else 1)
+            
+    def blink_indicator(self, color, times=3, delay=0.3):
+        """Blink indicator a specified number of times"""
+        if color in self.indicators:
+            import time
+            for _ in range(times):
+                self.indicators[color].value(0)  # ON
+                time.sleep(delay)
+                self.indicators[color].value(1)  # OFF
+                time.sleep(delay)
